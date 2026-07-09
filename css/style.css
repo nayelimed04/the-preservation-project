@@ -1,0 +1,1065 @@
+/*==================================================
+    THE PRESERVATION PROJECT
+    Case File: KN-365
+    Design System v1.0
+==================================================*/
+
+
+/* ==========================================
+   RESET
+========================================== */
+
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+/* ==========================================
+   ROOT VARIABLES
+========================================== */
+
+:root{
+
+    /* COLORS */
+
+    --color-background:#0D1117;
+    --color-surface:#161B22;
+    --color-surface-light:#1C2128;
+
+    --color-border:#30363D;
+
+    --color-primary:#3FAF46;
+    --color-primary-hover:#52C95A;
+
+    --color-text:#F3F4F6;
+    --color-text-secondary:#9CA3AF;
+
+    --color-danger:#D35D5D;
+
+    /* RADIUS */
+
+    --radius-small:8px;
+    --radius-medium:12px;
+    --radius-large:14px;
+
+    /* SHADOW */
+
+    --shadow-main:
+        0 30px 80px rgba(0,0,0,.45);
+
+    /* TRANSITIONS */
+
+    --transition-fast:.20s;
+    --transition-normal:.35s;
+    --transition-slow:.60s;
+
+}
+
+
+/* ==========================================
+   BODY
+========================================== */
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    background:var(--color-background);
+
+    color:var(--color-text);
+
+    font-family:"IBM Plex Mono", monospace;
+
+}
+
+
+/* ==========================================
+   BACKGROUND
+========================================== */
+
+#background{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(63,175,70,.08),
+            transparent 60%
+        );
+
+    animation:
+        backgroundGlow
+        12s ease-in-out infinite;
+
+}
+
+
+/* ==========================================
+   APPLICATION
+========================================== */
+
+#app{
+
+    width:min(430px,95vw);
+
+    height:min(900px,94vh);
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:var(--radius-large);
+
+    border:1px solid var(--color-border);
+
+    background:rgba(22,27,34,.94);
+
+    backdrop-filter:blur(14px);
+
+    box-shadow:var(--shadow-main);
+
+}
+
+
+/* ==========================================
+   SCREEN
+========================================== */
+
+#screen{
+
+    width:100%;
+    height:100%;
+
+    padding:42px 30px;
+
+}
+
+
+/* ==========================================
+   BACKGROUND ANIMATION
+========================================== */
+
+@keyframes backgroundGlow{
+
+    0%{
+
+        transform:translateY(0);
+
+        opacity:.70;
+
+    }
+
+    50%{
+
+        transform:translateY(-18px);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+        opacity:.70;
+
+    }
+
+}
+
+
+/* ==========================================
+   TYPOGRAPHY
+========================================== */
+
+h1{
+
+    font-size:28px;
+
+    font-weight:600;
+
+    letter-spacing:2px;
+
+    line-height:1.3;
+
+}
+
+h2{
+
+    font-size:20px;
+
+    font-weight:500;
+
+}
+
+h3{
+
+    font-size:16px;
+
+    font-weight:500;
+
+}
+
+p{
+
+    line-height:1.8;
+
+    color:var(--color-text-secondary);
+
+}
+
+
+/* ==========================================
+   CARDS
+========================================== */
+
+.card{
+
+    background:var(--color-surface-light);
+
+    border:1px solid var(--color-border);
+
+    border-radius:var(--radius-medium);
+
+    padding:22px;
+
+}
+
+.card + .card{
+
+    margin-top:18px;
+
+}
+
+
+/* ==========================================
+   INFO ROW
+========================================== */
+
+.info-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+.info-row + .info-row{
+
+    margin-top:18px;
+
+}
+
+
+/* ==========================================
+   LABELS
+========================================== */
+
+.label{
+
+    color:var(--color-text-secondary);
+
+    font-size:12px;
+
+    letter-spacing:1.5px;
+
+    text-transform:uppercase;
+
+}
+
+.value{
+
+    font-weight:600;
+
+}
+
+
+/* ==========================================
+   STATUS COLORS
+========================================== */
+
+.success{
+
+    color:var(--color-primary);
+
+}
+
+.warning{
+
+    color:#EAB308;
+
+}
+
+.danger{
+
+    color:var(--color-danger);
+
+}
+
+
+/* ==========================================
+   DIVIDER
+========================================== */
+
+.divider{
+
+    width:100%;
+
+    height:1px;
+
+    background:var(--color-border);
+
+    margin:28px 0;
+
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.button{
+
+    width:100%;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    padding:15px 18px;
+
+    border-radius:10px;
+
+    background:var(--color-primary);
+
+    color:white;
+
+    font-family:inherit;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    transition:all var(--transition-normal);
+
+}
+
+.button:hover{
+
+    background:var(--color-primary-hover);
+
+    transform:translateY(-2px);
+
+}
+
+.button:active{
+
+    transform:translateY(0);
+
+}
+
+
+/* Secondary Button */
+
+.button-secondary{
+
+    background:transparent;
+
+    border:1px solid var(--color-border);
+
+    color:var(--color-text);
+
+}
+
+.button-secondary:hover{
+
+    border-color:var(--color-primary);
+
+    color:var(--color-primary);
+
+}
+
+
+/* ==========================================
+   TEXTAREA
+========================================== */
+
+textarea{
+
+    width:100%;
+
+    min-height:180px;
+
+    resize:vertical;
+
+    padding:18px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    background:var(--color-surface-light);
+
+    border:1px solid var(--color-border);
+
+    color:var(--color-text);
+
+    font-family:inherit;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+}
+
+textarea::placeholder{
+
+    color:var(--color-text-secondary);
+
+}
+
+
+/* ==========================================
+   UTILITIES
+========================================== */
+
+.center{
+
+    text-align:center;
+
+}
+
+.mt-16{
+
+    margin-top:16px;
+
+}
+
+.mt-24{
+
+    margin-top:24px;
+
+}
+
+.mt-40{
+
+    margin-top:40px;
+
+}
+
+.flex{
+
+    display:flex;
+
+}
+
+.flex-column{
+
+    flex-direction:column;
+
+}
+
+.space-between{
+
+    justify-content:space-between;
+
+}
+
+.full-height{
+
+    height:100%;
+
+}
+
+/* ==========================================
+   FADE ANIMATIONS
+========================================== */
+
+.fade-in{
+
+    animation:fadeIn .6s ease forwards;
+
+}
+
+.fade-up{
+
+    animation:fadeUp .7s ease forwards;
+
+}
+
+.fade-delay-1{
+
+    opacity:0;
+
+    animation:fadeUp .7s ease forwards;
+
+    animation-delay:.15s;
+
+}
+
+.fade-delay-2{
+
+    opacity:0;
+
+    animation:fadeUp .7s ease forwards;
+
+    animation-delay:.30s;
+
+}
+
+.fade-delay-3{
+
+    opacity:0;
+
+    animation:fadeUp .7s ease forwards;
+
+    animation-delay:.45s;
+
+}
+
+.fade-delay-4{
+
+    opacity:0;
+
+    animation:fadeUp .7s ease forwards;
+
+    animation-delay:.60s;
+
+}
+
+
+/* ==========================================
+   PROGRESS BAR
+========================================== */
+
+.progress{
+
+    width:100%;
+
+    height:8px;
+
+    background:var(--color-surface-light);
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    border:1px solid var(--color-border);
+
+}
+
+.progress-fill{
+
+    width:0%;
+
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        var(--color-primary),
+        var(--color-primary-hover)
+    );
+
+    transition:width .6s ease;
+
+}
+
+
+/* ==========================================
+   INVENTORY
+========================================== */
+
+.inventory{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+}
+
+.inventory-item{
+
+    padding:8px 12px;
+
+    border-radius:999px;
+
+    background:var(--color-surface-light);
+
+    border:1px solid var(--color-border);
+
+    font-size:12px;
+
+}
+
+.inventory-item.active{
+
+    border-color:var(--color-primary);
+
+    color:var(--color-primary);
+
+}
+
+
+/* ==========================================
+   SYSTEM MESSAGE
+========================================== */
+
+.system-message{
+
+    color:var(--color-text-secondary);
+
+    font-size:13px;
+
+    line-height:1.8;
+
+}
+
+.system-message::before{
+
+    content:"> ";
+
+    color:var(--color-primary);
+
+}
+
+
+/* ==========================================
+   TYPEWRITER CURSOR
+========================================== */
+
+.cursor{
+
+    display:inline-block;
+
+    width:8px;
+
+    animation:blink .9s infinite;
+
+}
+
+
+/* ==========================================
+   KEYFRAMES
+========================================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(14px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes blink{
+
+    0%{
+
+        opacity:0;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+    }
+
+}
+
+/* ==========================================
+   LAYOUT HELPERS
+========================================== */
+
+.screen{
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.screen-header{
+
+    margin-bottom:36px;
+
+}
+
+.screen-content{
+
+    flex:1;
+
+}
+
+.screen-footer{
+
+    margin-top:auto;
+
+}
+
+
+/* ==========================================
+   WELCOME SCREEN
+========================================== */
+
+.welcome-screen{
+
+    display:flex;
+
+    flex-direction:column;
+
+    height:100%;
+
+}
+
+.logo{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin-bottom:28px;
+
+}
+
+.logo-mark{
+
+    width:72px;
+
+    height:72px;
+
+    border:1px solid var(--color-border);
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:var(--color-primary);
+
+    font-size:34px;
+
+    line-height:1;
+
+    background:rgba(63,175,70,.04);
+
+    transform-origin:center;
+
+    transition:
+        transform .5s ease,
+        color .5s ease,
+        filter .5s ease;
+
+}
+
+.project-title{
+
+    margin-top:26px;
+
+    text-align:center;
+
+}
+
+.project-subtitle{
+
+    text-align:center;
+
+    margin-top:10px;
+
+}
+
+.project-info{
+
+    margin-top:52px;
+
+}
+
+.project-footer{
+
+    margin-top:auto;
+
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width:480px){
+
+    #app{
+
+        width:100vw;
+
+        height:100vh;
+
+        border-radius:0;
+
+        border:none;
+
+    }
+
+    #screen{
+
+        padding:30px 22px;
+
+    }
+
+    h1{
+
+        font-size:24px;
+
+    }
+
+}
+
+
+/* ==========================================
+   SELECTION
+========================================== */
+
+::selection{
+
+    background:var(--color-primary);
+
+    color:white;
+
+}
+
+
+/* ==========================================
+   FOCUS
+========================================== */
+
+button:focus-visible,
+textarea:focus-visible{
+
+    outline:2px solid var(--color-primary);
+
+    outline-offset:2px;
+
+}
+
+/* ==========================================
+   SCREEN TRANSITION
+========================================== */
+
+#screen{
+
+    transition:
+         opacity .5s ease,
+         transform .5s ease,
+         filter .5s ease;
+
+}
+
+/* ==============================
+   WELCOME ANIMATION
+============================== */
+
+/* ==========================
+   OBJECTIVE SCREEN
+========================== */
+
+.objective-message{
+
+    margin-top: 12px;
+
+}
+
+.objective-message p{
+
+    line-height: 1.9;
+
+    white-space: pre-line;
+
+    color: var(--text-secondary);
+
+}
+
+.archive-title{
+
+    font-size:18px;
+
+    font-weight:600;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    margin:0;
+
+}
+
+.archive-progress{
+
+    margin:24px 0;
+
+}
+
+.archive-progress-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:10px;
+
+    font-size:13px;
+
+    letter-spacing:2px;
+
+    color:var(--text-muted);
+
+}
+
+.archive-progress-bar{
+
+    width:100%;
+
+    height:8px;
+
+    background:var(--color-surface-light);
+
+    border:1px solid var(--color-border);
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+}
+
+.archive-progress-fill{
+
+    height:100%;
+
+    width:0%;
+
+    background:var(--color-primary);
+
+    transition:width .8s ease;
+
+}
+.logo.shutdown{
+
+    animation: shutdown 2.5s forwards;
+
+}
+
+.logo.standby .logo-mark {
+    animation: standby 3.4s ease-out forwards;
+}
+
+@keyframes standby {
+
+    0% {
+
+        transform:scale(1);
+
+        color:var(--color-primary);
+
+        opacity:1;
+
+        filter:drop-shadow(0 0 0 rgba(63,175,70,0));
+
+    }
+
+    30% {
+
+        transform: scale(1.04);
+
+        filter: drop-shadow(0 0 8px rgba(63,175,70,.35));
+
+    }
+
+    60% {
+
+        transform: scale(1.08);
+
+        filter: drop-shadow(0 0 14px rgba(63,175,70,.6));
+
+    }
+
+    100% {
+
+        transform:scale(1.12);
+
+        color:#8aa08f;
+
+        opacity:.78;
+
+        filter:drop-shadow(0 0 0 rgba(63,175,70,0));
+
+    }
+
+}
