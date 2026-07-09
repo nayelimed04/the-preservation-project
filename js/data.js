@@ -46,7 +46,7 @@ const GAME_DATA = {
 
             type: "objective",
 
-            title: "Breakfast Briefing",
+            title: "Breakfast yummy",
 
             message:
           `Good morning.
@@ -615,7 +615,7 @@ const GAME_DATA = {
         },
         {
             id: "closing",
-            
+
             type: "closing"
         }
 
